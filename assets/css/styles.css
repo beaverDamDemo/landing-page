@@ -1,11 +1,31 @@
-@import url('https://fonts.googleapis.com/css?family=Roboto+Slab:400,700&subset=latin-ext');
+html {
+  min-height: 100%;
+}
 
 body {
+  margin: 0;
+  min-height: 100vh;
   font-family: 'Roboto Slab', serif;
   line-height: 1.66;
-  background: url('../images/bg-hi.jpg') center top / cover repeat;
+  background-color: #202020;
   overflow-x: hidden;
   overflow-y: scroll;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Background sized to the viewport rather than the whole document, so it
+   doesn't get blown up on tall sections or rescale when switching tabs.
+   (background-attachment: fixed is ignored by iOS.) */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  background: url('../images/bg-hi.jpg') center top / cover no-repeat;
 }
 
 .font-abril {
@@ -14,7 +34,7 @@ body {
 
 .font-xxl {
   font-size: 3.5rem;
-  margin-bottom: 1.25rem;
+  margin: 0 0 1.25rem;
   line-height: 1.2;
 }
 
@@ -33,56 +53,59 @@ a {
   color: inherit;
 }
 
-#container {
-  position: absolute;
-  left: 0;
-  right: 0;
-  margin: 0 auto;
-  width: 1024px;
-  min-height: 1200px;
-  height: 2242px;
-  overflow: hidden;
+a:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
 }
 
-#container.scrollable {
-  overflow: scroll;
-}
+/* ---------- Header / navigation ---------- */
 
 header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 66px;
-  line-height: 66px;
+  height: var(--header-h);
   background-color: var(--primary-dark);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
   color: #fff;
-  z-index: 1;
+  z-index: 10;
 }
 
 .menu {
-  float: left;
   position: relative;
-  left: 50%;
-  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
 }
 
 .menu a {
-  padding: 0.5rem 1.5rem;
-}
-
-.menu a:hover {
-  color: #c5cae9;
+  position: relative;
+  display: block;
+  line-height: 2.25rem;
+  padding: 0 1.5rem;
+  white-space: nowrap;
+  transition: color 0.2s;
 }
 
 .menu a.active {
   background: #fff;
   color: var(--primary-dark);
-  position: relative;
 }
 
-.menu a.active:hover {
-  color: navy;
+@media (hover: hover) {
+  .menu a:hover {
+    color: #c5cae9;
+  }
+
+  .menu a.active:hover {
+    color: navy;
+  }
+
+  .menu a:last-child:hover::after {
+    filter: brightness(0.9);
+  }
 }
 
 .menu a.active::before {
@@ -91,8 +114,6 @@ header {
   top: 100%;
   left: 50%;
   transform: translateX(-50%);
-  width: 0;
-  height: 10px;
   border-top: 10px solid #fff;
   border-left: 20px solid transparent;
   border-right: 20px solid transparent;
@@ -101,20 +122,46 @@ header {
 .menu a:last-child::after {
   content: '';
   position: absolute;
-  top: 16px;
+  top: 1px;
   width: 30px;
   height: 32px;
   background: url('../images/Logo-2CRev-75px-R.png') no-repeat -53px 7px;
   background-size: 75px auto;
 }
 
-.menu a:last-child:hover::after {
-  filter: brightness(0.9);
+@media screen and (max-width: 768px) {
+  /* horizontally scrollable tab bar instead of a stacked menu */
+  .menu {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 8px;
+  }
+
+  .menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu a {
+    flex: 0 0 auto;
+    padding: 0 1rem;
+    line-height: 44px; /* comfortable touch target */
+  }
+
+  .menu a:last-child {
+    margin-right: 30px;
+  }
+
+  .menu a:last-child::after {
+    top: 5px;
+  }
+
+  .menu a.active::before {
+    display: none;
+  }
 }
 
-.menu a:last-child.active::before {
-  display: none;
-}
+/* ---------- Technology logos ---------- */
 
 .logo {
   height: 24px;
@@ -174,104 +221,85 @@ header {
   min-width: 24px;
 }
 
-@media screen and (max-width: 1024px) {
-  body {
-    background: url('../images/bg-lo.jpg') center top / cover repeat;
-  }
+/* ---------- Sliding sections ---------- */
 
-  #container {
-    position: static;
-    left: unset;
-    right: unset;
-    width: 100%;
-    min-height: 500px;
-    margin: 0 auto;
-    overflow: hidden;
-  }
-}
-
-@media screen and (max-width: 768px) {
-  header {
-    position: static;
-    height: auto;
-    line-height: 1.1;
-  }
-
-  .menu {
-    float: none;
-    padding: 0;
-    position: static;
-    display: block;
-    background-color: #333;
-    transform: none;
-  }
-
-  .menu a {
-    display: block;
-    height: 40px;
-    text-align: center;
-    line-height: 40px;
-    border-bottom: 1px solid #444;
-    padding: 0;
-  }
-
-  .menu a.active {
-    border: 1px solid #444;
-    box-sizing: content-box;
-  }
-
-  .menu a.active::before {
-    display: none;
-  }
-
-  .menu a:last-child {
-    position: relative;
-  }
-
-  .menu a:last-child::after {
-    top: 4px;
-  }
+/* Height is set from JS to the active section's height, so the page is
+   only as tall as what's currently shown. */
+#container {
+  position: relative;
+  width: 1024px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding-top: var(--header-h);
+  overflow: hidden;
 }
 
 main {
-  position: absolute;
-  margin-top: 66px;
+  display: flex;
+  align-items: flex-start;
   width: 500%;
-  min-height: inherit;
-}
-@media screen and (max-width: 768px) {
-  main {
-    margin-top: 0;
-  }
+  will-change: transform;
 }
 
 main section {
-  position: absolute;
-  width: 20%;
-  min-height: 100%;
-}
-
-main #section-1-hi {
-  left: 0%;
-}
-main #section-2-skills {
-  left: 20%;
-}
-main #section-3-uni-subjects {
-  left: 40%;
-}
-main #section-4-showroom {
-  left: 60%;
-}
-main #section-animated-cv {
-  left: 80%;
+  flex: 0 0 20%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 16px 0 32px;
 }
 
 .wrapper {
-  position: static;
-  background: rgba(32, 32, 32, 0.55);
-  width: auto;
+  background: rgba(32, 32, 32, 0.6);
   margin: 0 auto;
-  padding: 20px 20px;
-  overflow: visible;
+  padding: 32px;
+}
+
+.section-title {
+  margin: 0 0 24px;
+  font-size: 1.75rem;
+}
+
+@media screen and (max-width: 1024px) {
+  body::before {
+    background-image: url('../images/bg-lo.jpg');
+  }
+
+  main section {
+    padding: 12px 12px 24px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .wrapper {
+    padding: 20px 16px;
+  }
+
+  .font-xxl {
+    font-size: 2.6rem;
+  }
+
+  .section-title {
+    font-size: 1.4rem;
+  }
+}
+
+/* The CV page has a fixed 960px layout. The iframe keeps that size and is
+   scaled down from JS to fit narrower screens; .cv-frame's height is set to
+   the scaled height so no empty space is left below it. */
+#section-animated-cv .cv-frame {
+  overflow: hidden;
+}
+
+#section-animated-cv iframe {
+  display: block;
+  width: 960px;
+  height: 1468px;
+  border: 0;
+  transform-origin: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

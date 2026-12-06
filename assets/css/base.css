@@ -4,7 +4,15 @@
   --card-bg: rgba(255, 255, 255, 0.95);
   --card-text: #202b59;
   --shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  --header-h: 66px;
 }
+
+@media screen and (max-width: 768px) {
+  :root {
+    --header-h: 54px;
+  }
+}
+
 .accent-color {
   color: var(--accent-color);
 }

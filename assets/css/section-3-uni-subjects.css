@@ -1,40 +1,33 @@
-#section-3-uni-subjects .subjects-container {
-  margin: 0 auto;
-  padding: 30px;
-}
-
 #section-3-uni-subjects .subjects-title {
-  text-align: left;
   color: var(--accent-color);
-  margin-bottom: 30px;
 }
 
 #section-3-uni-subjects .subject-list {
   list-style-type: none;
+  margin: 0;
   padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
 }
 
 #section-3-uni-subjects .subject-list li {
+  display: flex;
+  align-items: center;
   background-color: var(--card-bg);
   color: var(--card-text);
   border-left: 5px solid var(--primary-dark);
   box-shadow: var(--shadow);
-  padding: 1rem 1.5rem;
-  border-radius: 8px;
-  font-size: 1.1rem;
-  margin-bottom: 1rem;
-  transition: background 0.3s ease;
+  padding: 0.7rem 1.1rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  line-height: 1.35;
 }
 
 @media (max-width: 600px) {
-  #section-3-uni-subjects .subjects-container {
-    width: calc(100% - 75px);
-    margin: 0 0 20px 0;
-  }
-
-  #section-3-uni-subjects .subjects-title {
-    font-size: 24px;
-    margin-bottom: 20px;
+  #section-3-uni-subjects .subject-list {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 
   #section-3-uni-subjects .subject-list li {

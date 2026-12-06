@@ -1,16 +1,22 @@
 #section-1-hi {
   color: #fff;
 }
+
 #section-1-hi h1,
 #section-1-hi h2,
 #section-1-hi p {
   opacity: 0;
 }
 
-@media screen and (max-width: 600px) {
-  #section-1-hi .wrapper {
-    width: 87.5%;
-    padding: 0 3.75%;
-    margin: 0;
-  }
+#section-1-hi h2 {
+  margin: 0 0 1.25rem;
+}
+
+#section-1-hi p {
+  margin: 0 0 1rem;
+  max-width: 70ch;
+}
+
+#section-1-hi p:last-child {
+  margin-bottom: 0;
 }
