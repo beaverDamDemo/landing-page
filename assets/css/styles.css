@@ -220,6 +220,11 @@ header {
   /* 1.5x; the icon has padding in its viewBox, so it still fits the 20x24 box */
   background-size: 30px;
 }
+.logo-react {
+  background-image: url('../images/logo-react.svg');
+  width: 24px;
+  min-width: 24px;
+}
 .logo-wip {
   background-image: url('../images/tinified/logo-wip.png');
   width: 24px;
