@@ -16,10 +16,9 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Roboto+Slab:wght@400;700&display=swap"
-    rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/roboto-slab-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/abril-fatface-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
   <title>Zdenko's landing page</title>
   <style>
     .preloader-wrapper {
@@ -131,7 +130,7 @@
         <a data-section="section-3-uni-subjects" href="#subjects">University subjects</a>
         <a data-section="section-4-showroom" href="#showroom">Showroom</a>
         <a data-section="section-animated-cv" href="#cv">Animated CV</a>
-        <a class="external-link" aria-label="LinkedIn" href="https://www.linkedin.com/in/zdenko-vuk/">Linked</a>
+        <a class="external-link" href="https://www.linkedin.com/in/zdenko-vuk/">Linked<span class="visually-hidden">In</span></a>
       </nav>
     </header>
     <main>
@@ -216,8 +215,8 @@
       </section>
     </main>
   </div>
-  <script src="assets/js/vendor/gsap.min.js"></script>
-  <script src="assets/js/src/init.js"></script>
+  <script src="assets/js/vendor/gsap.min.js" defer></script>
+  <script src="assets/js/src/init.js" defer></script>
   <!-- GoatCounter analytics (cookie-free) -->
   <script data-goatcounter="https://zdenkodev.goatcounter.com/count"
     async src="//gc.zgo.at/count.js"></script>
