@@ -2,9 +2,11 @@
   color: #fff;
 }
 
-#section-1-hi h1,
-#section-1-hi h2,
-#section-1-hi p {
+/* Hidden until the intro animation fades it in, but only when JS runs
+   (init.js sets the .js class), so the text still shows if JS fails. */
+.js #section-1-hi h1,
+.js #section-1-hi h2,
+.js #section-1-hi p {
   opacity: 0;
 }
 

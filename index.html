@@ -38,9 +38,12 @@
       animation: preloader_hide_an 0.75s linear forwards;
     }
 
+    /* JS removes .active after the load bar finishes (~1.2s). If JS never
+       runs (script blocked or crashed), this fallback still hides the
+       overlay after 5s so the page is never stuck behind it. It uses its
+       own keyframes name so that removing .active restarts the fade. */
     .preloader-wrapper.active {
-      opacity: 1;
-      animation: none;
+      animation: preloader_fallback_hide 0.75s linear 5s forwards;
     }
 
     .preloader-wrapper .preloader-content {
@@ -66,6 +69,13 @@
     }
 
     @keyframes preloader_hide_an {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    @keyframes preloader_fallback_hide {
       to {
         opacity: 0;
         visibility: hidden;
@@ -206,9 +216,7 @@
       </section>
     </main>
   </div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
-    integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
-    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="assets/js/vendor/gsap.min.js"></script>
   <script src="assets/js/src/init.js"></script>
   <!-- GoatCounter analytics (cookie-free) -->
   <script data-goatcounter="https://zdenkodev.goatcounter.com/count"

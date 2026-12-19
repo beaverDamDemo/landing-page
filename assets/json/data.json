@@ -84,7 +84,7 @@
   ],
   "projects": [
     {
-      "title": "my-cv",
+      "title": "My CV",
       "year": "2018",
       "url": "https://beaverdamdemo.github.io/my-cv",
       "tech": [
@@ -97,7 +97,7 @@
       "image": "assets/images/my-cv.webp"
     },
     {
-      "title": "demo portal",
+      "title": "Demo portal",
       "year": "2025 (WIP)",
       "url": "https://beaverdamdemo.github.io/demo-portal-web",
       "tech": [
@@ -109,7 +109,7 @@
       "image": "assets/images/tinified/demo-portal-web.webp"
     },
     {
-      "title": "english lessons game",
+      "title": "English lessons game",
       "year": "2026 (WIP)",
       "url": "https://thai-english-playland.vercel.app/",
       "tech": [
@@ -152,7 +152,7 @@
       "image": "assets/images/tinified/image-coming-soon.webp"
     },
     {
-      "title": "english lessons game (older)",
+      "title": "English lessons game (older)",
       "year": "2025",
       "url": "https://beaverdamdemo.github.io/english-lessons-mascot",
       "tech": [
@@ -164,7 +164,7 @@
       "image": "assets/images/tinified/english-lessons-mascot.webp"
     },
     {
-      "title": "dockerized FastAPI sample",
+      "title": "Dockerized FastAPI sample",
       "year": "2025",
       "url": "https://github.com/beaverDamDemo/python-fastapi-online-course-access-time-cost",
       "tech": [
@@ -177,7 +177,7 @@
       "image": "assets/images/showroom-dockerized-fastapi-sample.webp"
     },
     {
-      "title": "nextjs movie discovery app",
+      "title": "Next.js movie discovery app",
       "year": "2025",
       "url": "https://github.com/beaverDamDemo/nextjs-movie-discovery-app",
       "tech": [
@@ -191,7 +191,7 @@
     },
     {
       "title": "batman-project.eu",
-      "year": "2020 (been a coworker on this project)",
+      "year": "2020 (team project)",
       "url": "https://batman-project.eu/en",
       "tech": [
         "html5",
@@ -202,7 +202,7 @@
       "image": "assets/images/batman.webp"
     },
     {
-      "title": "straight line acceleration calc",
+      "title": "Straight-line acceleration calculator",
       "year": "2019 (WIP)",
       "url": "https://beaverdamdemo.github.io/vue-acceleration-dist",
       "tech": [
@@ -227,7 +227,7 @@
       "image": "assets/images/magnifier-ani.jpg"
     },
     {
-      "title": "wheelbarrows (game)",
+      "title": "Wheelbarrows (game)",
       "year": "2018",
       "url": "https://beaverdamdemo.github.io/wheelbarrows",
       "tech": [
@@ -239,7 +239,7 @@
       "image": "assets/images/wheelbarrows.webp"
     },
     {
-      "title": "multiple audio file",
+      "title": "Multiple audio files",
       "year": "2018",
       "url": "https://beaverdamdemo.github.io/multiple-audio-files",
       "tech": [
@@ -250,7 +250,7 @@
       "image": "assets/images/multiple-audio-files.webp"
     },
     {
-      "title": "coloring book with calculations",
+      "title": "Coloring book with calculations",
       "year": "2017",
       "url": "https://beaverdamdemo.github.io/pobarvanka-z-racuni",
       "tech": [
@@ -263,7 +263,7 @@
       "image": "assets/images/tinified/pobarvanka-z-racuni.webp"
     },
     {
-      "title": "funny cloned divs",
+      "title": "Funny cloned divs",
       "year": "2018",
       "url": "https://beaverdamdemo.github.io/cloned-divs",
       "tech": [
@@ -273,7 +273,7 @@
       "image": "assets/images/cloned-divs.webp"
     },
     {
-      "title": "piatnik cards",
+      "title": "Piatnik cards",
       "year": "2016",
       "url": "https://beaverdamdemo.github.io/piatnik-turbos",
       "tech": [

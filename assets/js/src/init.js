@@ -1,6 +1,17 @@
 (function () {
   'use strict';
 
+  // Without GSAP nothing here can run. Bail out and leave the page static:
+  // the preloader's CSS fallback still hides the overlay, and the intro text
+  // stays visible because the .js class below is never set.
+  if (typeof gsap === 'undefined') {
+    console.error('GSAP failed to load; animations and navigation disabled.');
+    return;
+  }
+
+  // Lets CSS hide elements that the intro animations fade in.
+  document.documentElement.classList.add('js');
+
   const reduceMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)',
   ).matches;
@@ -101,29 +112,37 @@
   function renderSkills(skills) {
     const wrapper = document.querySelector('#section-2-skills .wrapper');
 
+    let labelId = 0;
+
     skills.forEach((category) => {
       wrapper.append(el('h2', 'skill-category', category.type));
 
       category.technologies.forEach((tech) => {
+        const percent = Math.round(tech.value * 100);
         const dynamic = el('div', 'skill__bar__dynamic');
-        dynamic.dataset.targetwidth = `${100 * (1 - tech.value)}%`;
+        dynamic.dataset.targetwidth = `${100 - percent}%`;
 
-        wrapper.append(
+        const label = el('div', 'skill skill__label', tech.label);
+        label.id = `skill-label-${labelId++}`;
+
+        // Exposed to screen readers as a meter, e.g. "Angular, 90%".
+        const bar = el(
+          'div',
+          'skill skill__bar',
           el(
             'div',
-            'skill-wrapper',
-            el('div', 'skill skill__label', tech.label),
-            el(
-              'div',
-              'skill skill__bar',
-              el(
-                'div',
-                'skill__bar__background',
-                el('div', 'skill__bar__fixed', dynamic),
-              ),
-            ),
+            'skill__bar__background',
+            el('div', 'skill__bar__fixed', dynamic),
           ),
         );
+        bar.setAttribute('role', 'meter');
+        bar.setAttribute('aria-labelledby', label.id);
+        bar.setAttribute('aria-valuemin', '0');
+        bar.setAttribute('aria-valuemax', '100');
+        bar.setAttribute('aria-valuenow', String(percent));
+        bar.setAttribute('aria-valuetext', `${percent}%`);
+
+        wrapper.append(el('div', 'skill-wrapper', label, bar));
       });
     });
 
@@ -141,6 +160,14 @@
     })
     .catch((error) => {
       console.error('Failed to load data JSON:', error);
+      const message = "Couldn't load this section. Please refresh the page.";
+      ['#section-2-skills .wrapper', '#section-4-showroom .wrapper'].forEach(
+        (selector) => {
+          document
+            .querySelector(selector)
+            .append(el('p', 'load-error', message));
+        },
+      );
     });
 
   // Hide the preloader once both the data and the load bar are done, then
