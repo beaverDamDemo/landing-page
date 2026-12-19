@@ -81,5 +81,206 @@
         }
       ]
     }
+  ],
+  "projects": [
+    {
+      "title": "my-cv",
+      "year": "2018",
+      "url": "https://beaverdamdemo.github.io/my-cv",
+      "tech": [
+        "html5",
+        "css3",
+        "es6",
+        "snapsvg",
+        "svg"
+      ],
+      "image": "assets/images/my-cv.webp"
+    },
+    {
+      "title": "demo portal",
+      "year": "2025 (WIP)",
+      "url": "https://beaverdamdemo.github.io/demo-portal-web",
+      "tech": [
+        "angular",
+        "asp-net",
+        "aiven",
+        "wip"
+      ],
+      "image": "assets/images/tinified/demo-portal-web.webp"
+    },
+    {
+      "title": "english lessons game",
+      "year": "2026 (WIP)",
+      "url": "https://thai-english-playland.vercel.app/",
+      "tech": [
+        "wip",
+        "vibe-coding"
+      ],
+      "image": "assets/images/tinified/thai-english-playland.webp"
+    },
+    {
+      "title": "InkForge: handwriting to font",
+      "year": "2026",
+      "url": "https://inkforge-five.vercel.app/",
+      "tech": [
+        "react",
+        "fastapi",
+        "vibe-coding"
+      ],
+      "image": "assets/images/tinified/inkforge.webp",
+      "alt": "InkForge landing page: your handwriting as a real font"
+    },
+    {
+      "title": "BMW diesel OBD2 app",
+      "year": "2026",
+      "url": "https://beaverdamdemo.github.io/bmw-f31-n47-diesel-obd2-android-app/",
+      "tech": [
+        "android",
+        "vibe-coding"
+      ],
+      "image": "assets/images/tinified/bmw-diesel-obd2-app.webp",
+      "alt": "DieselScope ride viewer with map and engine charts"
+    },
+    {
+      "title": "RTOS data to website",
+      "year": "2026",
+      "url": "https://github.com/beaverDamDemo/zephyr-renode-ble-fake-sensor",
+      "tech": [
+        "vue",
+        "vibe-coding"
+      ],
+      "image": "assets/images/tinified/image-coming-soon.webp"
+    },
+    {
+      "title": "english lessons game (older)",
+      "year": "2025",
+      "url": "https://beaverdamdemo.github.io/english-lessons-mascot",
+      "tech": [
+        "html5",
+        "css3",
+        "es6",
+        "vibe-coding"
+      ],
+      "image": "assets/images/tinified/english-lessons-mascot.webp"
+    },
+    {
+      "title": "dockerized FastAPI sample",
+      "year": "2025",
+      "url": "https://github.com/beaverDamDemo/python-fastapi-online-course-access-time-cost",
+      "tech": [
+        "html5",
+        "fastapi",
+        "jinja2",
+        "docker",
+        "vibe-coding"
+      ],
+      "image": "assets/images/showroom-dockerized-fastapi-sample.webp"
+    },
+    {
+      "title": "nextjs movie discovery app",
+      "year": "2025",
+      "url": "https://github.com/beaverDamDemo/nextjs-movie-discovery-app",
+      "tech": [
+        "html5",
+        "css3",
+        "es6",
+        "docker",
+        "vibe-coding"
+      ],
+      "image": "assets/images/showroom-nextjs-movie-discovery-app.webp"
+    },
+    {
+      "title": "batman-project.eu",
+      "year": "2020 (been a coworker on this project)",
+      "url": "https://batman-project.eu/en",
+      "tech": [
+        "html5",
+        "css3",
+        "es6",
+        "vue"
+      ],
+      "image": "assets/images/batman.webp"
+    },
+    {
+      "title": "straight line acceleration calc",
+      "year": "2019 (WIP)",
+      "url": "https://beaverdamdemo.github.io/vue-acceleration-dist",
+      "tech": [
+        "html5",
+        "css3",
+        "es6",
+        "vue",
+        "wip"
+      ],
+      "image": "assets/images/vue-acceleration-dist.webp"
+    },
+    {
+      "title": "Animate CC magnifier animation",
+      "year": "2019",
+      "url": "https://beaverdamdemo.github.io/magnifier-ani",
+      "tech": [
+        "html5",
+        "css3",
+        "es6",
+        "svg"
+      ],
+      "image": "assets/images/magnifier-ani.jpg"
+    },
+    {
+      "title": "wheelbarrows (game)",
+      "year": "2018",
+      "url": "https://beaverdamdemo.github.io/wheelbarrows",
+      "tech": [
+        "html5",
+        "css3",
+        "es6",
+        "svg"
+      ],
+      "image": "assets/images/wheelbarrows.webp"
+    },
+    {
+      "title": "multiple audio file",
+      "year": "2018",
+      "url": "https://beaverdamdemo.github.io/multiple-audio-files",
+      "tech": [
+        "html5",
+        "css3",
+        "es6"
+      ],
+      "image": "assets/images/multiple-audio-files.webp"
+    },
+    {
+      "title": "coloring book with calculations",
+      "year": "2017",
+      "url": "https://beaverdamdemo.github.io/pobarvanka-z-racuni",
+      "tech": [
+        "html5",
+        "css3",
+        "es6",
+        "snapsvg",
+        "svg"
+      ],
+      "image": "assets/images/tinified/pobarvanka-z-racuni.webp"
+    },
+    {
+      "title": "funny cloned divs",
+      "year": "2018",
+      "url": "https://beaverdamdemo.github.io/cloned-divs",
+      "tech": [
+        "html5",
+        "css3"
+      ],
+      "image": "assets/images/cloned-divs.webp"
+    },
+    {
+      "title": "piatnik cards",
+      "year": "2016",
+      "url": "https://beaverdamdemo.github.io/piatnik-turbos",
+      "tech": [
+        "html5",
+        "css3"
+      ],
+      "image": "assets/images/piatnik-turbos.webp"
+    }
   ]
 }

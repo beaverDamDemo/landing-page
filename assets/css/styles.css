@@ -202,16 +202,16 @@ header {
   background-image: url('../images/logo-angular.svg');
 }
 .logo-fastapi {
-  background-image: url('../images/tinified/fastapi.png');
+  background-image: url('../images/tinified/fastapi.webp');
 }
 .logo-jinja2 {
-  background-image: url('../images/tinified/jinja2.png');
+  background-image: url('../images/tinified/jinja2.webp');
 }
 .logo-docker {
-  background-image: url('../images/tinified/docker-mark-blue.png');
+  background-image: url('../images/tinified/docker-mark-blue.webp');
 }
 .logo-vibe-coding {
-  background-image: url('../images/tinified/logo-vibe-coding.png');
+  background-image: url('../images/tinified/logo-vibe-coding.webp');
   width: 36px;
   min-width: 36px;
 }
@@ -226,7 +226,7 @@ header {
   min-width: 24px;
 }
 .logo-wip {
-  background-image: url('../images/tinified/logo-wip.png');
+  background-image: url('../images/tinified/logo-wip.webp');
   width: 24px;
   min-width: 24px;
 }
@@ -247,12 +247,13 @@ header {
 main {
   display: flex;
   align-items: flex-start;
-  width: 500%;
+  /* --section-count is set from JS to the number of sections */
+  width: calc(var(--section-count, 5) * 100%);
   will-change: transform;
 }
 
 main section {
-  flex: 0 0 20%;
+  flex: 0 0 calc(100% / var(--section-count, 5));
   min-width: 0;
   box-sizing: border-box;
   padding: 16px 0 32px;

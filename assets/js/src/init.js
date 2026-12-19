@@ -8,61 +8,147 @@
   const main = document.querySelector('main');
   const menu = document.querySelector('.menu');
   const sections = gsap.utils.toArray('main section');
-  const $navLinks = $('nav a:not(.external-link)');
+  const navLinks = Array.from(
+    document.querySelectorAll('nav a[data-section]'),
+  );
+  const sectionPercent = 100 / sections.length;
+
+  main.style.setProperty('--section-count', sections.length);
 
   let currentStep = 0;
   let previousStep = null; // set while a slide is in progress
   const timelines = {};
 
-  $('.loadbar').animate({ width: '100%' }, 500);
+  /* ---------- Preloader ---------- */
 
-  /* ---------- Skills data ---------- */
+  // The load bar always runs its full animation, even when the data is
+  // already there, so the preloader is shown on every visit.
+  const PRELOADER_SECONDS = 1.2;
+  const loadbarDone = new Promise((resolve) => {
+    gsap.to('.loadbar', {
+      width: '100%',
+      duration: PRELOADER_SECONDS,
+      ease: 'sine.inOut',
+      onComplete: resolve,
+    });
+  });
 
-  $.getJSON('assets/json/data.json')
-    .done((json) => {
-      const $skillsWrapper = $('#section-2-skills .wrapper');
+  /* ---------- Data (skills + showroom) ---------- */
 
-      json.skills.forEach((category) => {
-        $skillsWrapper.append(
-          $('<h2>').addClass('skill-category').text(category.type),
-        );
+  // Creates an element with a class and optional children / text.
+  function el(tag, className, ...children) {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.append(...children);
+    return node;
+  }
 
-        category.technologies.forEach((tech) => {
-          const $dynamic = $('<div>')
-            .addClass('skill__bar__dynamic')
-            .attr('data-targetwidth', `${100 * (1 - tech.value)}%`);
+  const TECH_LABELS = {
+    html5: 'HTML5',
+    css3: 'CSS3',
+    es6: 'JavaScript (ES6)',
+    snapsvg: 'Snap.svg',
+    svg: 'SVG',
+    vue: 'Vue.js',
+    aiven: 'Aiven',
+    'asp-net': 'ASP.NET Core',
+    angular: 'Angular',
+    fastapi: 'FastAPI',
+    jinja2: 'Jinja2',
+    docker: 'Docker',
+    'vibe-coding': 'Vibe coding',
+    android: 'Android',
+    react: 'React',
+    wip: 'Work in progress',
+  };
 
-          $skillsWrapper.append(
-            $('<div>')
-              .addClass('skill-wrapper')
-              .append(
-                $('<div>').addClass('skill skill__label').text(tech.label),
-                $('<div>')
-                  .addClass('skill skill__bar')
-                  .append(
-                    $('<div>')
-                      .addClass('skill__bar__background')
-                      .append(
-                        $('<div>').addClass('skill__bar__fixed').append($dynamic),
-                      ),
-                  ),
-              ),
-          );
-        });
+  function renderProjects(projects) {
+    const wrapper = document.querySelector('#section-4-showroom .wrapper');
+
+    projects.forEach((project) => {
+      const logos = project.tech.map((tech) => {
+        const label = TECH_LABELS[tech];
+        if (!label) console.warn(`No label/logo for tech "${tech}"`);
+        const logo = el('div', `logo logo-${tech}`);
+        logo.setAttribute('role', 'img');
+        logo.setAttribute('aria-label', label || tech);
+        logo.title = label || tech;
+        return logo;
       });
 
-      // Data may arrive after the user already navigated to the skills tab.
-      resetSection('section-2-skills');
-      if (sections[currentStep].id === 'section-2-skills' && previousStep === null) {
-        playSection('section-2-skills');
-      }
-    })
-    .fail((jqxhr, textStatus, error) => {
-      console.error('Failed to load skills JSON:', error);
-    })
-    .always(() => {
-      $('.preloader-wrapper').removeClass('active');
+      const img = el('img', '');
+      img.src = project.image;
+      img.alt = project.alt || '';
+      img.loading = 'lazy';
+
+      const card = el(
+        'a',
+        '',
+        el(
+          'div',
+          'card-content',
+          el('h3', '', project.title),
+          el('p', '', project.year),
+          el('div', 'logo-group', ...logos),
+          img,
+        ),
+      );
+      card.href = project.url;
+      wrapper.append(card);
     });
+  }
+
+  function renderSkills(skills) {
+    const wrapper = document.querySelector('#section-2-skills .wrapper');
+
+    skills.forEach((category) => {
+      wrapper.append(el('h2', 'skill-category', category.type));
+
+      category.technologies.forEach((tech) => {
+        const dynamic = el('div', 'skill__bar__dynamic');
+        dynamic.dataset.targetwidth = `${100 * (1 - tech.value)}%`;
+
+        wrapper.append(
+          el(
+            'div',
+            'skill-wrapper',
+            el('div', 'skill skill__label', tech.label),
+            el(
+              'div',
+              'skill skill__bar',
+              el(
+                'div',
+                'skill__bar__background',
+                el('div', 'skill__bar__fixed', dynamic),
+              ),
+            ),
+          ),
+        );
+      });
+    });
+
+    resetSection('section-2-skills');
+  }
+
+  const dataLoaded = fetch('assets/json/data.json')
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
+    .then((json) => {
+      renderSkills(json.skills);
+      renderProjects(json.projects);
+    })
+    .catch((error) => {
+      console.error('Failed to load data JSON:', error);
+    });
+
+  // Hide the preloader once both the data and the load bar are done, then
+  // start the intro animation of whichever section is open.
+  Promise.all([dataLoaded, loadbarDone]).then(() => {
+    document.querySelector('.preloader-wrapper').classList.remove('active');
+    if (previousStep === null) playSection(sections[currentStep].id);
+  });
 
   /* ---------- Per-section intro animations ---------- */
 
@@ -247,7 +333,7 @@
     }
 
     gsap.to(main, {
-      xPercent: -20 * step,
+      xPercent: -sectionPercent * step,
       duration: reduceMotion ? 0 : 0.45 + 0.2 * distance,
       ease: 'power2.inOut',
       overwrite: true,
@@ -262,17 +348,41 @@
     });
   }
 
-  $navLinks.on('click', function (e) {
-    e.preventDefault();
-    $navLinks.removeClass('active');
-    $(this).addClass('active');
-    centerTabInMenu(this);
-    goTo(parseInt(this.id.split('-')[2], 10));
+  /* ---------- URL hash <-> section ---------- */
+
+  // The URL hash (#skills, #showroom, ...) is the source of truth: clicking a
+  // nav link changes it, and so do the back/forward buttons and pasted links.
+  function linkForHash(hash) {
+    return navLinks.find((link) => link.hash === hash) || navLinks[0];
+  }
+
+  function stepForLink(link) {
+    return sections.findIndex((s) => s.id === link.dataset.section);
+  }
+
+  function setActiveLink(activeLink) {
+    navLinks.forEach((link) => {
+      const isActive = link === activeLink;
+      link.classList.toggle('active', isActive);
+      if (isActive) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    centerTabInMenu(activeLink);
+  }
+
+  window.addEventListener('hashchange', () => {
+    const link = linkForHash(location.hash);
+    setActiveLink(link);
+    goTo(stepForLink(link));
   });
 
   /* ---------- Initial state ---------- */
 
+  const initialLink = linkForHash(location.hash);
+  currentStep = stepForLink(initialLink);
+  gsap.set(main, { xPercent: -sectionPercent * currentStep });
+  setActiveLink(initialLink);
   setInertSections();
   updateHeight();
-  playSection('section-1-hi');
+  resetSection(sections[currentStep].id); // played when the preloader hides
 })();

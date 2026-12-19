@@ -3,9 +3,18 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="shortcut icon" href="assets/images/favicon.ico" type="image/x-icon" />
+  <meta name="description"
+    content="Zdenko, full-stack developer with a creative edge: Angular, React, NestJS, Spring Boot and animation. Skills, projects and an animated CV." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://beaverdamdemo.github.io/landing-page/" />
+  <meta property="og:title" content="Zdenko, Full-Stack Developer with a Creative Edge" />
+  <meta property="og:description"
+    content="Angular, React, NestJS, Spring Boot and animation. Skills, projects and an animated CV." />
+  <meta property="og:image" content="https://beaverdamdemo.github.io/landing-page/assets/images/og-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -107,12 +116,12 @@
   <div id="container">
     <header>
       <nav class="menu">
-        <a id="a-link-0" data-section="section-1-hi" class="active" href="#">Hi</a>
-        <a id="a-link-1" data-section="section-2-skills" href="#">My skills</a>
-        <a id="a-link-2" data-section="section-3-uni-subjects" href="#">University subjects</a>
-        <a id="a-link-3" data-section="section-4-showroom" href="#">Showroom</a>
-        <a id="a-link-4" data-section="section-animated-cv" href="#">Animated CV</a>
-        <a id="a-link-5" class="external-link" data-section="" href="https://www.linkedin.com/in/zdenko-vuk/">Linked</a>
+        <a data-section="section-1-hi" class="active" aria-current="page" href="#hi">Hi</a>
+        <a data-section="section-2-skills" href="#skills">My skills</a>
+        <a data-section="section-3-uni-subjects" href="#subjects">University subjects</a>
+        <a data-section="section-4-showroom" href="#showroom">Showroom</a>
+        <a data-section="section-animated-cv" href="#cv">Animated CV</a>
+        <a class="external-link" aria-label="LinkedIn" href="https://www.linkedin.com/in/zdenko-vuk/">Linked</a>
       </nav>
     </header>
     <main>
@@ -183,220 +192,8 @@
       </section>
       <section id="section-4-showroom">
         <div class="wrapper">
-          <a href="https://beaverdamdemo.github.io/my-cv">
-            <div class="card-content">
-              <h4>my-cv</h4>
-              <p>2018</p>
-              <div class="logo-group">
-                <div class="logo logo-html5"></div>
-                <div class="logo logo-css3"></div>
-                <div class="logo logo-es6"></div>
-                <div class="logo logo-snapsvg"></div>
-                <div class="logo logo-svg"></div>
-              </div>
-              <img src="assets/images/my-cv.png" alt="" loading="lazy" />
-            </div>
-          </a>
-          <a href="https://beaverdamdemo.github.io/demo-portal-web">
-            <div class="card-content">
-              <h4>demo portal</h4>
-              <p>2025 (WIP)</p>
-              <div class="logo-group">
-                <div class="logo logo-angular"></div>
-                <div class="logo logo-asp-net"></div>
-                <div class="logo logo-aiven"></div>
-                <div class="logo logo-wip"></div>
-              </div>
-              <img src="assets/images/tinified/demo-portal-web.png" alt="" loading="lazy" />
-            </div>
-          </a>
-          <a href="https://thai-english-playland.vercel.app/">
-            <div class="card-content">
-              <h4>english lessons game</h4>
-              <p>2026 (WIP)</p>
-              <div class="logo-group">
-                <div class="logo logo-wip"></div>
-                <div class="logo logo-vibe-coding"></div>
-              </div>
-              <img src="assets/images/tinified/thai-english-playland.png" alt="" loading="lazy" />
-            </div>
-          </a>
-          <a href="https://inkforge-five.vercel.app/">
-            <div class="card-content">
-              <h4>InkForge: handwriting to font</h4>
-              <p>2026</p>
-              <div class="logo-group">
-                <div class="logo logo-react"></div>
-                <div class="logo logo-fastapi"></div>
-                <div class="logo logo-vibe-coding"></div>
-              </div>
-              <img src="assets/images/tinified/inkforge.jpg" alt="InkForge landing page: your handwriting as a real font" loading="lazy" />
-            </div>
-          </a>
-          <a href="https://beaverdamdemo.github.io/bmw-f31-n47-diesel-obd2-android-app/">
-            <div class="card-content">
-              <h4>BMW diesel OBD2 app</h4>
-              <p>2026</p>
-              <div class="logo-group">
-                <div class="logo logo-android"></div>
-                <div class="logo logo-vibe-coding"></div>
-              </div>
-              <img src="assets/images/tinified/bmw-diesel-obd2-app.jpg" alt="DieselScope ride viewer with map and engine charts" loading="lazy" />
-            </div>
-          </a>
-          <a href="https://github.com/beaverDamDemo/zephyr-renode-ble-fake-sensor">
-            <div class="card-content">
-              <h4>RTOS data to website</h4>
-              <p>2026</p>
-              <div class="logo-group">
-                <div class="logo logo-vue"></div>
-                <div class="logo logo-vibe-coding"></div>
-              </div>
-              <img src="assets/images/tinified/image-coming-soon.png" alt="" loading="lazy" />
-            </div>
-          </a>
-          <a href="https://beaverdamdemo.github.io/english-lessons-mascot">
-            <div class="card-content">
-              <h4>english lessons game (older)</h4>
-              <p>2025</p>
-              <div class="logo-group">
-                <div class="logo logo-html5"></div>
-                <div class="logo logo-css3"></div>
-                <div class="logo logo-es6"></div>
-                <div class="logo logo-vibe-coding"></div>
-              </div>
-              <img src="assets/images/tinified/english-lessons-mascot.png" alt="" loading="lazy" />
-            </div>
-          </a>
-          <a href="https://github.com/beaverDamDemo/python-fastapi-online-course-access-time-cost">
-            <div class="card-content">
-              <h4>dockerized FastAPI sample</h4>
-              <p>2025</p>
-              <div class="logo-group">
-                <div class="logo logo-html5"></div>
-                <div class="logo logo-fastapi"></div>
-                <div class="logo logo-jinja2"></div>
-                <div class="logo logo-docker"></div>
-                <div class="logo logo-vibe-coding"></div>
-              </div>
-              <img src="assets/images/showroom-dockerized-fastapi-sample.png" alt="" loading="lazy" />
-            </div>
-          </a>
-          <a href="https://github.com/beaverDamDemo/nextjs-movie-discovery-app">
-            <div class="card-content">
-              <h4>nextjs movie discovery app</h4>
-              <p>2025</p>
-              <div class="logo-group">
-                <div class="logo logo-html5"></div>
-                <div class="logo logo-css3"></div>
-                <div class="logo logo-es6"></div>
-                <div class="logo logo-docker"></div>
-                <div class="logo logo-vibe-coding"></div>
-              </div>
-              <img src="assets/images/showroom-nextjs-movie-discovery-app.png" alt="" loading="lazy" />
-            </div>
-          </a>
-          <a href="https://batman-project.eu/en">
-            <div class="card-content">
-              <h4>batman-project.eu</h4>
-              <p>2020 (been a coworker on this project)</p>
-              <div class="logo-group">
-                <div class="logo logo-html5"></div>
-                <div class="logo logo-css3"></div>
-                <div class="logo logo-es6"></div>
-                <div class="logo logo-vue"></div>
-              </div>
-              <img src="assets/images/batman.png" alt="" loading="lazy" />
-            </div>
-          </a>
-          <a href="https://beaverdamdemo.github.io/vue-acceleration-dist">
-            <div class="card-content">
-              <h4>straight line acceleration calc</h4>
-              <p>2019 (WIP)</p>
-              <div class="logo-group">
-                <div class="logo logo-html5"></div>
-                <div class="logo logo-css3"></div>
-                <div class="logo logo-es6"></div>
-                <div class="logo logo-vue"></div>
-                <div class="logo logo-wip"></div>
-              </div>
-              <img src="assets/images/vue-acceleration-dist.png" alt="" loading="lazy" />
-            </div>
-          </a>
-          <a href="https://beaverdamdemo.github.io/magnifier-ani">
-            <div class="card-content">
-              <h4>Animate CC magnifier animation</h4>
-              <p>2019</p>
-              <div class="logo-group">
-                <div class="logo logo-html5"></div>
-                <div class="logo logo-css3"></div>
-                <div class="logo logo-es6"></div>
-                <div class="logo logo-svg"></div>
-              </div>
-              <img src="assets/images/magnifier-ani.jpg" alt="" loading="lazy" />
-            </div>
-          </a>
-          <a href="https://beaverdamdemo.github.io/wheelbarrows">
-            <div class="card-content">
-              <h4>wheelbarrows (game)</h4>
-              <p>2018</p>
-              <div class="logo-group">
-                <div class="logo logo-html5"></div>
-                <div class="logo logo-css3"></div>
-                <div class="logo logo-es6"></div>
-                <div class="logo logo-svg"></div>
-              </div>
-              <img src="assets/images/wheelbarrows.jpg" alt="" loading="lazy" />
-            </div>
-          </a>
-          <a href="https://beaverdamdemo.github.io/multiple-audio-files">
-            <div class="card-content">
-              <h4>multiple audio file</h4>
-              <p>2018</p>
-              <div class="logo-group">
-                <div class="logo logo-html5"></div>
-                <div class="logo logo-css3"></div>
-                <div class="logo logo-es6"></div>
-              </div>
-              <img src="assets/images/multiple-audio-files.png" alt="" loading="lazy" />
-            </div>
-          </a>
-          <a href="https://beaverdamdemo.github.io/pobarvanka-z-racuni">
-            <div class="card-content">
-              <h4>coloring book with calculations</h4>
-              <p>2017</p>
-              <div class="logo-group">
-                <div class="logo logo-html5"></div>
-                <div class="logo logo-css3"></div>
-                <div class="logo logo-es6"></div>
-                <div class="logo logo-snapsvg"></div>
-                <div class="logo logo-svg"></div>
-              </div>
-              <img src="assets/images/tinified/pobarvanka-z-racuni.png" alt="" loading="lazy" />
-            </div>
-          </a>
-          <a href="https://beaverdamdemo.github.io/cloned-divs">
-            <div class="card-content">
-              <h4>funny cloned divs</h4>
-              <p>2018</p>
-              <div class="logo-group">
-                <div class="logo logo-html5"></div>
-                <div class="logo logo-css3"></div>
-              </div>
-              <img src="assets/images/cloned-divs.png" alt="" loading="lazy" />
-            </div>
-          </a>
-          <a href="https://beaverdamdemo.github.io/piatnik-turbos">
-            <div class="card-content">
-              <h4>piatnik cards</h4>
-              <p>2016</p>
-              <div class="logo-group">
-                <div class="logo logo-html5"></div>
-                <div class="logo logo-css3"></div>
-              </div>
-              <img src="assets/images/piatnik-turbos.png" alt="" loading="lazy" />
-            </div>
-          </a>
+          <h2 class="visually-hidden">Showroom</h2>
+          <!-- cards are built from assets/json/data.json (projects) -->
         </div>
       </section>
       <section id="section-animated-cv">
@@ -409,9 +206,9 @@
       </section>
     </main>
   </div>
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"
-    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+    integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="assets/js/src/init.js"></script>
   <!-- GoatCounter analytics (cookie-free) -->
   <script data-goatcounter="https://zdenkodev.goatcounter.com/count"

@@ -1,12 +1,23 @@
-# run with npm
+# landing-page
 
-npm run start
+Personal landing page: intro, skills, university subjects, project showroom and an animated CV.
 
-# To run with php
+Live: https://beaverdamdemo.github.io/landing-page/
 
-php -S localhost:4200
+## Run locally
 
-# Run with node
+```sh
+npm install
+npm run dev
+```
 
-npm install -g http-server
-command to go to the directory where your HTML is and run `http-server -p 4200`
+Then open http://localhost:4200.
+
+The site is plain HTML, CSS and JS with no build step: GitHub Pages serves the files as they are. Vite is only the local dev server.
+
+## Where things are
+
+- `index.html`: page markup
+- `assets/js/src/init.js`: section navigation (URL hash based) and intro animations (GSAP)
+- `assets/json/data.json`: skills ("My skills") and projects ("Showroom" cards). To add a project, add an entry to `projects`; `tech` names map to the `.logo-*` classes in `styles.css` and to labels in `TECH_LABELS` in `init.js`
+- `assets/css/`: shared styles in `styles.css` and `base.css`, plus one file per section

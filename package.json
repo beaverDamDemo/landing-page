@@ -2,7 +2,6 @@
   "name": "landing-page",
   "version": "1.0.0",
   "scripts": {
-    "start": "vite",
     "dev": "vite"
   },
   "repository": {
@@ -10,7 +9,7 @@
     "url": "git+https://github.com/beaverDamDemo/landing-page.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "beaverDamDemo",
   "license": "ISC",
   "type": "module",
   "bugs": {
@@ -19,5 +18,6 @@
   "homepage": "https://github.com/beaverDamDemo/landing-page#readme",
   "devDependencies": {
     "vite": "^7.1.9"
-  }
+  },
+  "private": true
 }
