@@ -64,6 +64,7 @@
     aiven: 'Aiven',
     'asp-net': 'ASP.NET Core',
     angular: 'Angular',
+    'spring-boot': 'Spring Boot',
     fastapi: 'FastAPI',
     jinja2: 'Jinja2',
     docker: 'Docker',

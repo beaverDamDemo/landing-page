@@ -97,18 +97,6 @@
       "image": "assets/images/my-cv.webp"
     },
     {
-      "title": "Demo portal",
-      "year": "2025 (WIP)",
-      "url": "https://beaverdamdemo.github.io/demo-portal-web",
-      "tech": [
-        "angular",
-        "asp-net",
-        "aiven",
-        "wip"
-      ],
-      "image": "assets/images/tinified/demo-portal-web.webp"
-    },
-    {
       "title": "English lessons game",
       "year": "2026 (WIP)",
       "url": "https://thai-english-playland.vercel.app/",
@@ -117,6 +105,19 @@
         "vibe-coding"
       ],
       "image": "assets/images/tinified/thai-english-playland.webp"
+    },
+    {
+      "title": "ERP with a local AI assistant",
+      "year": "2026",
+      "url": "https://github.com/beaverDamDemo/erp-shop-qwen-angular-spring-boot",
+      "tech": [
+        "angular",
+        "spring-boot",
+        "docker",
+        "vibe-coding"
+      ],
+      "image": "assets/images/tinified/erp-shop.webp",
+      "alt": "Mythic Chipworks ERP overview with sales figures and a 30-day sales chart"
     },
     {
       "title": "InkForge: handwriting to font",
@@ -129,6 +130,18 @@
       ],
       "image": "assets/images/tinified/inkforge.webp",
       "alt": "InkForge landing page: your handwriting as a real font"
+    },
+    {
+      "title": "Demo portal",
+      "year": "2025 (WIP)",
+      "url": "https://beaverdamdemo.github.io/demo-portal-web",
+      "tech": [
+        "angular",
+        "asp-net",
+        "aiven",
+        "wip"
+      ],
+      "image": "assets/images/tinified/demo-portal-web.webp"
     },
     {
       "title": "BMW diesel OBD2 app",
@@ -268,7 +281,8 @@
       "url": "https://beaverdamdemo.github.io/cloned-divs",
       "tech": [
         "html5",
-        "css3"
+        "css3",
+        "es6"
       ],
       "image": "assets/images/cloned-divs.webp"
     },
@@ -278,7 +292,8 @@
       "url": "https://beaverdamdemo.github.io/piatnik-turbos",
       "tech": [
         "html5",
-        "css3"
+        "css3",
+        "es6"
       ],
       "image": "assets/images/piatnik-turbos.webp"
     }

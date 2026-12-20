@@ -201,6 +201,9 @@ header {
 .logo-angular {
   background-image: url('../images/logo-angular.svg');
 }
+.logo-spring-boot {
+  background-image: url('../images/logo-spring-boot.svg');
+}
 .logo-fastapi {
   background-image: url('../images/tinified/fastapi.webp');
 }
